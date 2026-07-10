@@ -616,6 +616,7 @@ function loadFile(){
     }, 2000)
     reader.readAsText(file)
     document.getElementById('fileInput').value = ''
+    document.querySelectorAll('.mid-info__item span').forEach(el=>el.style.width = '0px')
 }
 
 function addFavouritesSave(x){

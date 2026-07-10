@@ -62,3 +62,18 @@ function closeHot(){
     document.addEventListener('keydown', keyDownHandlerB)
     document.addEventListener('keydown', keyDownHandlerQ)
 }
+
+function swapList() {
+    const buttons = document.querySelectorAll('.right-container__button')
+    for (let index = 0; index < buttons.length; index++){
+        const el = buttons[index]
+        if (el.classList.contains('deactive')){
+            if(index !== 3){
+                buttons[index + 1].click()
+            }else{
+                buttons[0].click()
+            }
+            break
+        }
+    }
+}

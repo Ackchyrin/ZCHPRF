@@ -17,6 +17,7 @@ function rollingPlaceholder(selector, words, speed = 1500){
     ph.style.fontSize = cs.fontSize;
     ph.style.fontFamily = cs.fontFamily;
     ph.style.color = "#aaa";
+    ph.style.overflow = "hidden";
     ph.style.pointerEvents = "none";
     ph.style.transition = "transform .35s, opacity .2s";
     ph.style.opacity = "1";
@@ -55,7 +56,6 @@ function rollingPlaceholder(selector, words, speed = 1500){
     });
 }
 
-
 rollingPlaceholder("#species", [
     "человек",
     "гном",
@@ -76,6 +76,7 @@ rollingPlaceholder("#class", [
     'разбойник',
     'алхимик',
     'следопыт',
+    'стрелок',
     'жрец',
     'чаровник',
     'охотник',

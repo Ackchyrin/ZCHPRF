@@ -78,6 +78,7 @@ function setHealth(){
         'разбойник',
         'алхимик',
         'следопыт',
+        'стрелок',
         'жрец',
         'чаровник',
         'охотник',
@@ -155,6 +156,10 @@ function setHealth(){
     }
     
     if(classCharacter == 'следопыт'){
+        classCoef = 1
+    }
+    
+    if(classCharacter == 'стрелок'){
         classCoef = 1
     }
     

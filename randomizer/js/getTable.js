@@ -129,6 +129,24 @@ async function loadSpecifications(){
     })
 }
 
+async function loadName(race){
+    const sheetId = "1tndWT-e-PqrS2zJ3u7D9EB9zYpL3_q-8Y3SkwjSUF8I"
+    const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${race}`
+    const res = await fetch(url)
+    const text = await res.text()
+    const json = JSON.parse(text.substring(47, text.length - 2))
+    const rows = json.table.rows
+    const result = rows.map(r => {
+        if (!r.c[0] || !r.c[0].v) return null
+        const name = r.c[0].v
+        return { name }
+    }).filter(Boolean)
+    nameCharacter = result
+    const randomValue = nameCharacter[Math.floor(Math.random() * nameCharacter.length)];
+    console.log(randomValue);
+    return randomValue
+}
+
 loadRaces()
 loadArchetype()
 loadSkills()

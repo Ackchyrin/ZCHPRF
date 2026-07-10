@@ -42,6 +42,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    gap: 20px;
 }
 
 .group-item__input{
@@ -83,12 +84,14 @@
 .group-item__list.active{
     transform: scaleY(1);
     max-height: 100%;
-    margin-top: 20px;
 }
 
 .group-item__list-char{
     cursor: pointer;
     transition: .4s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .group-item__list-char:hover{
@@ -97,4 +100,27 @@
 
 .group-item__list-char.active{
     color: red;
+}
+
+.group-item__list-char input{
+    outline: none;
+    border: none;
+    border-bottom: 1px solid;
+    padding-bottom: 5px;
+    font-size: 18px;
+    font-family: 'Segoe Script';
+}
+
+.item-list__char-status{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.item-list__char-status svg{
+    transition: .4s;
+}
+
+.item-list__char-status svg.active{
+    opacity: .3;
 }

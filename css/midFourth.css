@@ -97,6 +97,7 @@
     cursor: pointer;
     min-width: 299px;
     position: relative;
+    max-width: 300px;
 }
 
 .mid-fourth__equipment-item textarea{
@@ -165,6 +166,10 @@
     display: flex;
     gap: 5px;
     align-items: center;
+}
+
+.bonus-list__item select:nth-child(2){
+    max-width: 115px;
 }
 
 .equipment-item__bonus-list input{

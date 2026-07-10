@@ -6,7 +6,6 @@ function addGroup(){
         <input class="group-item__input" value="${document.querySelectorAll('.group-item').length + 1}">
         <div class="group-item__button" onclick="openHiddenList(this,${document.querySelectorAll('.group-item').length})">Показать</div>
         <div class="group-item__list" data-number="${document.querySelectorAll('.group-item').length}">
-            <div class="group-item__list-char"><div class="item-list__char-status"></div></div>
         </div>
     </div>`
     setTimeout(() => {
@@ -24,4 +23,8 @@ function openHiddenList(element,number){
     }else{
         element.innerHTML = "Показать"
     }
+}
+
+function setStatus(element){
+    element.classList.toggle('active')
 }

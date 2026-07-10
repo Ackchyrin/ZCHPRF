@@ -78,7 +78,7 @@ function twoStep(){
 
 function treeStep(){
     document.querySelector('.master-title').innerHTML = 'Шаг 3 из 7: Каков ваш персонаж с рождения?'
-    document.querySelector('.master-alert').innerHTML = ''
+    document.querySelector('.master-alert').innerHTML = 'Но эти характеристики не влиюят на ваше распределение дополнительный характеристик. Их кстатит 7 по умолчанию в зависимости от расы и класса.'
     document.querySelector('.master-text').innerHTML = 'Распредилите характеристики вашего персонажа. Они будут влиять на все аспекты игры. Сила влияет на физическую мощь, Ловкость на скорость и реакцию, Выносливость на здоровье и стойкость, Интеллект на умственные способности, Мудрость на восприятие и интуицию, Харизма на обаяние и лидерские качества. Также не забудьте о поле особенности.'
     document.querySelector('.master-succes').innerHTML = 'Характеристики проставляются автоматически в зависимости от расы.'
     window.scrollTo({ top: document.querySelector('.specifications-features').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
@@ -106,7 +106,7 @@ function sixStep(){
     document.querySelectorAll('.right-container__button')[3].click()
     document.querySelector('.master-title').innerHTML = 'Шаг 6 из 7: Имущество персонажа'
     document.querySelector('.master-text').innerHTML = 'Теперь вам нужно составить инвентарь вашего персонажа. В зависимости от класса и расы у вас будет разное начальное имущество. Но вы можете его менять на своё усмотрение. Конечно всегда будет мало, но это вы восполните во время игры.'
-    document.querySelector('.master-succes').innerHTML = 'Ура! Первый бросок кубов за вашего персонажа. Можно прокинуть начальные финансы.'
+    document.querySelector('.master-succes').innerHTML = 'Ура! Бросок кубов за вашего персонажа. Можно прокинуть начальные финансы.'
     document.querySelector('.master-alert').innerHTML = 'Внимательно думайте что брать с собой в приключение. Ваш персонаж конечно будущий герой, спаситель мира и всё такое, но у него нет рюкзака бесконечной вместимости.'
     window.scrollTo({ top: document.querySelector('.mid-fourth').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
 }
