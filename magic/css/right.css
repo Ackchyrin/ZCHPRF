@@ -1,0 +1,49 @@
+.magic-right .magic-panel {
+    position: sticky;
+    top: 10px;
+}
+
+.magic-panel__title {
+    margin-bottom: 10px;
+}
+
+.magic-right__filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.magic-filter {
+    width: 100%;
+    padding: 9px 7px;
+    border: 1px solid #171717;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.magic-filter:hover,
+.magic-filter.active {
+    background: #2f2f2f;
+    color: white;
+}
+
+@media (max-width: 1050px) {
+    .magic-right .magic-panel {
+        position: static;
+    }
+
+    .magic-right__filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .magic-filter {
+        width: auto;
+        min-width: 120px;
+        flex: 1 1 120px;
+    }
+}

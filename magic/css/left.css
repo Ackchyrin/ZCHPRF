@@ -1,0 +1,98 @@
+.magic-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.magic-toggle,
+.magic-action {
+    border: 1px solid #171717;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.magic-toggle {
+    padding: 5px 8px;
+}
+
+.magic-action {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 16px;
+}
+
+.magic-action--secondary {
+    min-height: 40px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.magic-toggle:hover,
+.magic-action:hover {
+    background: #2f2f2f;
+    color: white;
+}
+
+.magic-toggle:disabled,
+.magic-action:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.magic-left__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.magic-left__controls[hidden] {
+    display: none;
+}
+
+.magic-status,
+.magic-hints {
+    margin: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.magic-status[data-state="error"] {
+    color: #a01818;
+}
+
+.magic-status[data-state="success"] {
+    color: #17662c;
+}
+
+.magic-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.magic-field input,
+.magic-field select {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 9px;
+    border: 1px solid #777;
+    border-radius: 8px;
+    background: white;
+    outline-color: #2f2f2f;
+}
+
+.magic-source {
+    align-self: flex-start;
+    color: #171717;
+    font-size: 14px;
+}
+
+.magic-source:hover {
+    color: #555;
+}

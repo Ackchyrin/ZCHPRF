@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 10px 10px 0;
+    background: url("../image/backroundWinter.jpg") center / cover fixed no-repeat;
+    color: #171717;
+    font-family: "Comic Sans MS", sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+.magic {
+    display: grid;
+    grid-template-columns: minmax(260px, 400px) minmax(0, 1fr) minmax(170px, 190px);
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.magic-left,
+.magic-mid,
+.magic-right {
+    min-width: 0;
+}
+
+.magic-panel,
+.magic-mid__heading,
+.magic-mid__item,
+.magic-mid__empty {
+    border: 1px solid #171717;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.magic-panel {
+    padding: 10px;
+}
+
+.magic-panel__heading,
+.magic-mid__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.magic-panel__heading h2,
+.magic-panel__title,
+.magic-mid__heading h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.magic-panel__heading h2 {
+    font-weight: 600;
+}
+
+@media (max-width: 1050px) {
+    .magic {
+        grid-template-columns: minmax(220px, 32%) minmax(0, 1fr);
+    }
+
+    .magic-right {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 8px 8px 0;
+    }
+
+    .magic {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .magic-mid {
+        grid-row: 2;
+    }
+
+    .magic-right {
+        grid-column: auto;
+    }
+}

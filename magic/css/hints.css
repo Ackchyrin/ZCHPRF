@@ -1,0 +1,31 @@
+.magic-hint-popover {
+    position: fixed;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 24px));
+    padding: 10px 12px 10px 34px;
+    border: 1px solid #171717;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 3px 3px 0 rgba(94, 58, 125, 0.28);
+    color: #171717;
+    font-size: 14px;
+    line-height: 1.4;
+    pointer-events: none;
+    overflow-wrap: anywhere;
+}
+
+.magic-hint-popover::before {
+    position: absolute;
+    top: 8px;
+    left: 11px;
+    color: #5e3a7d;
+    content: "✦";
+    font-size: 17px;
+    line-height: 1;
+}
+
+.magic-hint-popover[hidden] {
+    display: none;
+}

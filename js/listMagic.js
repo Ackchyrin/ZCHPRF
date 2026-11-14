@@ -1,3 +1,5 @@
+const CHARACTER_SPELL_CLIPBOARD_PREFIX = 'ZCHPRF_CHARACTER_SPELL_V1:'
+
 function setManaMagic(){
     document.querySelector('.mid-third__mana').innerHTML = ''  
     for (let index = 0; index < document.querySelectorAll('.special-mana__container svg').length; index++){
@@ -205,11 +207,11 @@ function addOption(x){
 }
 
 function addDescription(x){
-    x.querySelector('.spell-short__title').innerHTML = x.querySelector('.spell-long__title input').value
-    x.querySelector('.spell-short__cost').innerHTML = x.querySelector('.spell-long__cost input').value
-    x.querySelector('.spell-short__range').innerHTML = x.querySelector('.spell-long__range input').value
-    x.querySelector('.spell-short__time').innerHTML = x.querySelector('.spell-long__time input').value
-    x.querySelector('.spell-short__duration').innerHTML = x.querySelector('.spell-long__duration input').value
+    x.querySelector('.spell-short__title').textContent = x.querySelector('.spell-long__title input').value
+    x.querySelector('.spell-short__cost').textContent = x.querySelector('.spell-long__cost input').value
+    x.querySelector('.spell-short__range').textContent = x.querySelector('.spell-long__range input').value
+    x.querySelector('.spell-short__time').textContent = x.querySelector('.spell-long__time input').value
+    x.querySelector('.spell-short__duration').textContent = x.querySelector('.spell-long__duration input').value
     specialJournalSpell()
 }
 
@@ -230,4 +232,82 @@ function deleteSpell(x){
         }
         specialJournalSpell()
     })
+}
+
+async function pasteSpellFromClipboard(){
+    const status = document.querySelector('#magic-spell-transfer-status')
+    status.hidden = false
+    status.dataset.state = 'loading'
+    status.textContent = 'Читаю данные из буфера обмена...'
+
+    let clipboardText
+    try{
+        if(!navigator.clipboard || typeof navigator.clipboard.readText !== 'function'){
+            throw new Error('Чтение буфера обмена недоступно.')
+        }
+        clipboardText = await navigator.clipboard.readText()
+    }catch(error){
+        clipboardText = window.prompt('Не удалось прочитать буфер автоматически. Вставьте сюда скопированное заклинание:', '')
+        if(clipboardText === null){
+            status.textContent = 'Вставка отменена.'
+            status.dataset.state = ''
+            return
+        }
+    }
+
+    if(typeof clipboardText !== 'string' || !clipboardText.startsWith(CHARACTER_SPELL_CLIPBOARD_PREFIX)){
+        status.textContent = 'В буфере нет карточки из генератора. Сначала нажмите «Копировать в основной лист» у заклинания.'
+        status.dataset.state = 'error'
+        return
+    }
+
+    let spell
+    try{
+        spell = JSON.parse(clipboardText.slice(CHARACTER_SPELL_CLIPBOARD_PREFIX.length))
+    }catch(error){
+        status.textContent = 'Данные заклинания повреждены. Скопируйте его из генератора ещё раз.'
+        status.dataset.state = 'error'
+        return
+    }
+
+    const textFields = ['name', 'aspect', 'manaCost', 'castTime', 'duration', 'distance', 'description']
+    if(!spell || spell.type !== 'zchprf-character-spell' || spell.version !== 1 ||
+        textFields.some(field => typeof spell[field] !== 'string') || !spell.name.trim()){
+        status.textContent = 'Формат карточки не распознан. Скопируйте заклинание из каталога ещё раз.'
+        status.dataset.state = 'error'
+        return
+    }
+
+    addSpell()
+    const spells = document.querySelectorAll('.mid-third__spell')
+    const element = spells[spells.length - 1]
+    element.querySelector('.spell-long__title input').value = spell.name
+    const school = element.querySelector('.spell-long__school select')
+    school.value = 'Уникальная'
+    const manualSchool = element.querySelector('.spell-long__school input')
+    manualSchool.value = spell.aspect
+    manualSchool.style.display = 'inline'
+
+    const costs = element.querySelectorAll('.spell-long__cost input')
+    costs[0].value = spell.manaCost
+    costs[1].value = spell.manaCost
+    element.querySelector('.spell-long__time input').value = spell.castTime
+    element.querySelector('.spell-long__duration input').value = spell.duration
+    element.querySelector('.spell-long__range input').value = spell.distance
+    element.querySelector('.spell-long__description textarea').value = spell.description
+
+    const summaryFields = [
+        ['.spell-short__title', spell.name],
+        ['.spell-short__cost', spell.manaCost],
+        ['.spell-short__range', spell.distance],
+        ['.spell-short__time', spell.castTime],
+        ['.spell-short__duration', spell.duration]
+    ]
+    summaryFields.forEach(([selector, value]) => {
+        element.querySelector(selector).textContent = value
+    })
+
+    element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    status.textContent = `«${spell.name}» вставлено в лист персонажа. Не забудьте сохранить файл.`
+    status.dataset.state = 'success'
 }

@@ -148,20 +148,12 @@ function openButtonRight(){
     document.querySelectorAll('.right-container__button.deactive').forEach(el=>el.classList.remove('deactive'))
 }
 
-document.querySelector('#character').addEventListener('input',()=>{
-    if(document.querySelector('#character') != ""){
-        document.title =  "ЗЧВПРФ" + " - " + document.querySelector('#character').value
-    }else{
-        document.title =  "ЗЧВПРФ"
-    }
-})
-
-document.querySelector('#character').addEventListener('propertychange',()=>{
-    if(document.querySelector('#character') != ""){
-        document.title =  "ЗЧВПРФ" + " - " + document.querySelector('#character').value
-    }else{
-        document.title =  "ЗЧВПРФ"
-    }
+document.querySelectorAll('#character, #characterSecond').forEach(input => {
+    input.addEventListener('input', () => {
+        document.title = input.value
+            ? "ЗЧВПРФ - " + input.value
+            : "ЗЧВПРФ"
+    })
 })
 
 document.addEventListener("DOMContentLoaded", () => {

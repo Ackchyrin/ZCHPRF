@@ -60,23 +60,33 @@
 
 .mid-third__tech{
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .mid-third__tech-information{
     border: 1px solid;
     border-radius: 10px;
     padding: 5px;
+    box-sizing: border-box;
     display: flex;
-    font-size: 18px;
+    flex: 0 0 63%;
+    align-items: center;
     justify-content: space-between;
-    width: 100%;
+    gap: 16px;
+    font-size: 18px;
+    white-space: nowrap;
+    width: 63%;
 }
 
-.mid-third__tech-information div{
+.mid-third__tech-information > div{
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: 5px;
+    white-space: nowrap;
 }
 
 .mid-third__tech-information input{
@@ -102,17 +112,75 @@
     border: 1px solid;
     border-radius: 10px;
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
     padding: 10px;
     font-size: 18px;
-    max-width: 210px;
-    width: 100%;
+    white-space: nowrap;
+}
+
+.mid-third__tech-actions{
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.mid-third__tech-paste{
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+}
+
+.mid-third__tech-transfer-status{
+    font-size: 14px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.mid-third__tech-transfer-status[hidden]{
+    display: none;
+}
+
+.mid-third__tech-transfer-status[data-state="error"]{
+    color: #a01818;
+}
+
+.mid-third__tech-transfer-status[data-state="success"]{
+    color: #17662c;
 }
 
 .mid-third__tech-add:hover{
     background-color: #2f2f2f;
     color: white;
+}
+
+@media (max-width: 900px){
+    .mid-third__tech-information{
+        gap: 12px;
+        font-size: 15px;
+    }
+
+    .mid-third__tech-information input{
+        font-size: 15px;
+    }
+
+    .mid-third__tech-add{
+        padding: 7px 9px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 360px){
+    .mid-third__tech-information{
+        grid-template-columns: 1fr;
+    }
+
+    .mid-third__tech-information > div:last-child{
+        grid-column: auto;
+    }
 }
 
 .mid-third__spell{

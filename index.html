@@ -1418,8 +1418,14 @@
                     <input id="replenishment" class="number-only__fractional">
                 </div>
             </div>
-            <div class="mid-third__tech-add" onclick="addSpell()">
-                Добавить заклинание
+            <div class="mid-third__tech-actions">
+                <div class="mid-third__tech-add" onclick="addSpell()">
+                    Добавить заклинание
+                </div>
+                <button class="mid-third__tech-add mid-third__tech-paste" type="button" onclick="pasteSpellFromClipboard()">
+                    Вставить заклинание
+                </button>
+                <span class="mid-third__tech-transfer-status" id="magic-spell-transfer-status" role="status" aria-live="polite" hidden></span>
             </div>
         </div>
       </div>
@@ -1777,8 +1783,11 @@
             <a href="https://github.com/Ackchyrin/ZCHPRF" target="_blank" class="footer__data-version">
                 Версия ЗЧПРФ: 2.4
             </a>
-            <a href="https://ackchyrin.github.io/ZCHPRF/randomizer/" target="_blank" class="footer__data-version" style="pointer-events: none;">
+            <a href="https://ackchyrin.github.io/ZCHPRF/randomizer/" target="_blank" class="footer__data-version" style="pointer-events: none;opacity: 0.5;">
                 Версия Рандомайзера: 0.1
+            </a>
+            <a href="https://ackchyrin.github.io/ZCHPRF/magic/" target="_blank" class="footer__data-version">
+                Генератор заклинаний: 0.1
             </a>
         </div>
         <div class="footer-data">

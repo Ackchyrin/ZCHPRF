@@ -318,16 +318,27 @@ function checkFavoritesSkillsAndSpecifications(){
     })
 }
 
+function escapeSpellJournalHtml(value){
+    const entities = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }
+    return String(value).replace(/[&<>"']/g, character => entities[character])
+}
+
 function specialJournalSpell(){
     list = ''
     document.querySelectorAll('.mid-third__spell').forEach(el =>{
         if(el.querySelector('.spell-system__favourites').classList.contains('active')){
             list = `<div class="info-list__item">
-                <div>${el.querySelector('.spell-long__title input').value}</div>
-                <div>${el.querySelector('.spell-long__cost input').value}</div>
-                <div>${el.querySelector('.spell-long__range input').value}</div>
-                <div>${el.querySelector('.spell-long__time input').value}</div>
-                <div>${el.querySelector('.spell-long__duration input').value}</div>
+                <div>${escapeSpellJournalHtml(el.querySelector('.spell-long__title input').value)}</div>
+                <div>${escapeSpellJournalHtml(el.querySelector('.spell-long__cost input').value)}</div>
+                <div>${escapeSpellJournalHtml(el.querySelector('.spell-long__range input').value)}</div>
+                <div>${escapeSpellJournalHtml(el.querySelector('.spell-long__time input').value)}</div>
+                <div>${escapeSpellJournalHtml(el.querySelector('.spell-long__duration input').value)}</div>
             </div>`
         }
     })

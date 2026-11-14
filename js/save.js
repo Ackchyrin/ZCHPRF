@@ -608,7 +608,7 @@ function loadFile(){
                 }, 500)
             }, 2000)
         }
-        if(document.querySelector('#character') != ""){
+        if(document.querySelector('#character').value != ""){
             document.title =  "ЗЧВПРФ" + " - " + document.querySelector('#character').value
         }else{
             document.title =  "ЗЧВПРФ"

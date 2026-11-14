@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог заклинаний из таблицы ПОБ">
+    <title>Генератор заклинаний</title>
+    <link rel="stylesheet" href="./fonts/style.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/left.css">
+    <link rel="stylesheet" href="./css/mid.css">
+    <link rel="stylesheet" href="./css/right.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/hints.css">
+    <link rel="icon" href="./image/favicon.png" type="image/x-icon">
+    <script defer src="./js/getSpells.js"></script>
+    <script defer src="./js/spellCalculations.js"></script>
+    <script defer src="./js/createSpellCard.js"></script>
+    <script defer src="./js/filterSpells.js"></script>
+    <script defer src="./js/hints.js"></script>
+    <script defer src="./js/main.js"></script>
+</head>
+<body>
+    <main class="magic">
+        <aside class="magic-left" aria-label="Управление каталогом">
+            <section class="magic-panel">
+                <header class="magic-panel__heading">
+                    <h2>Инструменты каталога</h2>
+                    <button class="magic-toggle" id="toggle-technical" type="button" aria-expanded="true" aria-controls="technical-controls">Скрыть</button>
+                </header>
+                <div class="magic-left__controls" id="technical-controls">
+                    <button class="magic-action" id="refresh-spells" type="button" data-hint="Освежить гримуар: сверю список с таблицей и принесу новые записи.">Обновить список заклинаний</button>
+                    <p class="magic-status" id="load-status" role="status" aria-live="polite">Загрузка списка заклинаний...</p>
+
+                    <label class="magic-field" for="spell-search" data-hint="Назови заклинание, аспект или деталь описания — найду нужную страницу гримуара.">
+                        Поиск по заклинаниям
+                        <input id="spell-search" type="search" placeholder="Название, описание, аспект...">
+                    </label>
+
+                    <label class="magic-field" for="category-filter" data-hint="Выбери категорию, чтобы отсеять лишние заклинания и оставить нужные.">
+                        Категория
+                        <select id="category-filter">
+                            <option value="">Все категории</option>
+                        </select>
+                    </label>
+
+                    <button class="magic-action magic-action--secondary" id="toggle-hints" type="button" aria-expanded="false" aria-controls="spell-hints" data-hint="Включи меня — и гримуар начнёт шептать подсказки при наведении.">Включить подсказки</button>
+                    <div class="magic-hints magic-hint-popover" id="spell-hints" role="tooltip" hidden></div>
+                </div>
+            </section>
+        </aside>
+
+        <section class="magic-mid" aria-labelledby="catalog-title">
+            <header class="magic-mid__heading">
+                <h1 id="catalog-title">Каталог заклинаний</h1>
+                <button class="magic-create-trigger" id="create-spell" type="button" data-hint="Открою отдельную форму: создай заклинание, скопируй строку и вставь её вручную в таблицу.">Создать заклинание</button>
+                <span class="magic-mid__count" id="result-count" aria-live="polite"></span>
+            </header>
+            <p class="magic-mid__empty" id="empty-state">Загружаем заклинания из таблицы...</p>
+            <div class="magic-mid__list" id="spell-list"></div>
+        </section>
+
+        <aside class="magic-right" aria-label="Фильтр по аспектам">
+            <section class="magic-panel">
+                <h2 class="magic-panel__title">Аспект</h2>
+                <div class="magic-right__filters" id="aspect-filters">
+                    <button class="magic-filter active" type="button" data-aspect="" data-hint="Сними фильтр аспектов и верни весь гримуар.">Все аспекты</button>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="magic-footer">
+        <div class="magic-footer__group magic-footer__group--project">
+            <a href="https://ackchyrin.github.io/ZCHPRF/" target="_blank" rel="noopener noreferrer">Лист персонажа — версия 2.4</a>
+            <a href="https://ackchyrin.github.io/ZCHPRF/randomizer/" target="_blank" rel="noopener noreferrer">Рандомайзер — версия 0.1</a>
+            <a href="https://ackchyrin.github.io/ZCHPRF/magic/" target="_blank" rel="noopener noreferrer">Генератор заклинаний — версия 0.1</a>
+        </div>
+        <div class="magic-footer__group magic-footer__group--sources">
+            <a href="https://docs.google.com/document/d/1JA_9GWh6ilwM6tdC9Gf_873bIx83505W2D6G11B49qw/edit?tab=t.xvbix4cvloac" target="_blank" rel="noopener noreferrer">Система ПОБ</a>
+            <a href="https://docs.google.com/spreadsheets/d/16JpvzSBNoKw6zHBpNtcGkFeyVQGXdKcWJNUVyY9GZLM/edit?gid=1712453304#gid=1712453304" target="_blank" rel="noopener noreferrer">Таблица системы ПОБ</a>
+            <a href="https://docs.google.com/spreadsheets/d/16JpvzSBNoKw6zHBpNtcGkFeyVQGXdKcWJNUVyY9GZLM/edit?gid=666802001#gid=666802001" target="_blank" rel="noopener noreferrer">База заклинаний</a>
+        </div>
+    </footer>
+</body>
+</html>
