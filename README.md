@@ -11,6 +11,7 @@
 - [Открыть ЗЧПРФ](https://ackchyrin.github.io/ZCHPRF/)
 - [Рандомайзер](https://ackchyrin.github.io/ZCHPRF/randomizer/)
 - [Генератор заклинаний](https://ackchyrin.github.io/ZCHPRF/magic/)
+- [Генератор живности](https://ackchyrin.github.io/ZCHPRF/wildlife/)
 - [Релизы](https://github.com/Ackchyrin/ZCHPRF/releases)
 - [Документация системы ПОБ](https://docs.google.com/document/d/1JA_9GWh6ilwM6tdC9Gf_873bIx83505W2D6G11B49qw/edit?tab=t.xvbix4cvloac)
 
@@ -73,6 +74,23 @@
 
 Для загрузки данных из таблиц рандомайзеру нужен доступ к интернету.
 
+## Генератор живности 0.1
+
+Генератор живности создаёт отдельные карточки существ и случайные встречи на основе [таблицы живности](https://docs.google.com/spreadsheets/d/175I3-JCrJSM4mNfPNevmV9cTdLtRF95Vv9R2EoPmuQY/edit?gid=7#gid=7).
+
+Поддерживаются:
+
+- выбор биома, времени суток и опасности;
+- отдельное существо или встреча по весам биома;
+- случайное количество участников из состава встречи;
+- описание, тактика, характеристики, навыки и способности;
+- связанные атаки и добыча;
+- случайные ОЗ в диапазоне вида;
+- поиск и фильтр по категории;
+- удаление карточки и отдельный переброс ОЗ.
+
+Лишние и дублирующие поля таблицы перечислены в [WILDLIFE-TABLE-CLEANUP.md](./WILDLIFE-TABLE-CLEANUP.md).
+
 ## Генератор заклинаний 1.0
 
 Генератор заклинаний работает с [таблицей системы ПОБ](https://docs.google.com/spreadsheets/d/16JpvzSBNoKw6zHBpNtcGkFeyVQGXdKcWJNUVyY9GZLM/edit?gid=666802001#gid=666802001).
@@ -132,3 +150,4 @@
 | ЗЧПРФ | 3.0 |
 | Рандомайзер | 1.0 |
 | Генератор заклинаний | 1.0 |
+| Генератор живности | 0.1 |

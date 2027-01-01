@@ -1,0 +1,155 @@
+@media (max-width: 900px) {
+    body {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        padding: 8px;
+        overflow-x: hidden;
+        background-attachment: fixed;
+    }
+
+    .left,
+    .right,
+    .mid,
+    .mid-second,
+    .mid-third,
+    .mid-fourth {
+        width: 100%;
+        max-width: none;
+        margin-bottom: 10px;
+    }
+
+    .left {
+        display: flex;
+        gap: 10px;
+    }
+
+    .system,
+    .hot,
+    .diary,
+    .spent {
+        width: 100%;
+        max-width: none;
+    }
+
+    .right-container {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .right-container__button {
+        padding: 12px 6px;
+    }
+
+    .mid,
+    .mid-second,
+    .mid-third,
+    .mid-fourth {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mid-info,
+    .mid-second__info,
+    .personality,
+    .skills,
+    .specifications-features {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    .mid-info {
+        flex-wrap: wrap;
+    }
+
+    .mid-info__item {
+        flex: 1 1 calc(50% - 10px);
+        min-width: 180px;
+    }
+
+    .personality {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .skills,
+    .specifications {
+        min-width: 0;
+        overflow: visible;
+    }
+
+    .skills-item,
+    .specifications-item {
+        width: 100%;
+        max-width: none;
+    }
+
+    .mid-second__info {
+        flex-wrap: wrap;
+    }
+
+    .mid-second__info-item {
+        flex: 1 1 calc(50% - 10px);
+        min-width: 170px;
+    }
+
+    .mid-character,
+    .mid-third__tech,
+    .mid-fourth__equipment,
+    .mid-fourth__inventory {
+        width: 100%;
+        min-width: 0;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .footer-data {
+        align-items: flex-start;
+    }
+
+    .journal,
+    .master,
+    .modal,
+    .hints {
+        max-width: calc(100vw - 20px);
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 6px;
+    }
+
+    .right-container,
+    .personality {
+        grid-template-columns: 1fr;
+    }
+
+    .mid-info__item,
+    .mid-second__info-item {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+    .mid {
+        padding: 8px;
+    }
+
+    .system-button,
+    .randomizer-save-actions {
+        flex-direction: column;
+    }
+
+    .footer__data-version,
+    .footer__data-documentation {
+        font-size: 15px;
+    }
+}

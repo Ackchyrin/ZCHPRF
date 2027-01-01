@@ -1,0 +1,99 @@
+@media (max-width: 900px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        max-height: none;
+        padding: 8px;
+        overflow-x: hidden;
+    }
+
+    .group,
+    .randomizer {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+        width: 100%;
+        max-width: none;
+        margin: 0 0 10px;
+        z-index: auto;
+    }
+
+    .group {
+        order: 1;
+    }
+
+    .randomizer {
+        order: 2;
+    }
+
+    .group-overflow {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .character {
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none;
+        margin-bottom: 10px;
+        order: 3;
+    }
+
+    .character.minimized {
+        min-width: 0;
+        width: 100% !important;
+        max-height: 100px;
+    }
+
+    .character-fio,
+    .character-sdescription,
+    .character-health,
+    .character-healthy,
+    .character-damage,
+    .character-armor,
+    .character-avoidance,
+    .character-mana,
+    .character-initiative {
+        max-width: calc(50% - 8px);
+    }
+
+    label[for="archetype"] .select {
+        position: absolute;
+        left: 0;
+        right: 0;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .character-fio,
+    .character-sdescription,
+    .character-health,
+    .character-healthy,
+    .character-damage,
+    .character-armor,
+    .character-avoidance,
+    .character-mana,
+    .character-initiative,
+    .character-skills__item,
+    .character-specifications__item {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .randomizer-save-actions {
+        grid-template-columns: 1fr;
+    }
+
+    label[for="archetype"] .select {
+        grid-template-columns: 1fr;
+    }
+}

@@ -2,7 +2,7 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=1920">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>ЗЧВПРФ</title>
         <link rel="stylesheet" href="./fonts/style.css">
         <link rel="stylesheet" href="./css/main.css">
@@ -15,6 +15,7 @@
         <link rel="stylesheet" href="./css/footerUtils.css">
         <link rel="stylesheet" href="./css/journal.css">
         <link rel="stylesheet" href="./css/master.css">
+        <link rel="stylesheet" href="./css/mobile.css">
         <link rel="icon" href="./image/favicon.png" type="image/x-icon">
     </head>
     <body>
@@ -1786,6 +1787,9 @@
             <a href="https://ackchyrin.github.io/ZCHPRF/randomizer/" target="_blank" class="footer__data-version">
                 Версия Рандомайзера: 1.0
             </a>
+            <a href="https://ackchyrin.github.io/ZCHPRF/wildlife/" target="_blank" class="footer__data-version">
+                Генератор живности: 0.1
+            </a>
             <a href="https://ackchyrin.github.io/ZCHPRF/magic/" target="_blank" class="footer__data-version">
                 Генератор заклинаний: 1.0
             </a>
@@ -1815,8 +1819,9 @@
         <span class="master-text"></span>
         <span class="master-succes"></span>
         <span class="master-alert"></span>
-        <div class="master-button">
-            Дальше
+        <div class="master-controls">
+            <button class="master-back" type="button">Назад</button>
+            <div class="master-button">Дальше</div>
         </div>
     </div>
     <script defer src="./js/main.js"></script>

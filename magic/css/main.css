@@ -86,6 +86,7 @@ button {
 @media (max-width: 700px) {
     body {
         padding: 8px 8px 0;
+        overflow-x: hidden;
     }
 
     .magic {
@@ -99,5 +100,38 @@ button {
 
     .magic-right {
         grid-column: auto;
+    }
+
+    .magic-mid__heading {
+        flex-wrap: wrap;
+    }
+
+    .magic-mid__heading h1 {
+        width: 100%;
+    }
+
+    .magic-create-trigger {
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .magic-mid__count {
+        white-space: nowrap;
+    }
+
+    .magic-panel,
+    .magic-mid__heading,
+    .magic-mid__item {
+        width: 100%;
+    }
+
+    .magic-panel input,
+    .magic-panel select,
+    .magic-action,
+    .magic-filter,
+    .magic-create-trigger {
+        min-height: 42px;
+        width: 100%;
     }
 }

@@ -1,122 +1,170 @@
-document.querySelector('.system-master').addEventListener('click', () => {
-    document.querySelector('.master').classList.toggle('active')
-    if(document.querySelector('.master').classList.contains('active')){
-        document.querySelector('.system-master').innerText = 'Убрать виртуального мастера'
-    }else{
-        document.querySelector('.system-master').innerText = 'Позвать виртуального мастера'
+const masterSteps = [
+    {
+        title: 'Привет, я КубЫч',
+        text: 'Я помогу создать персонажа за 7 шагов. Я не искусственный интеллект, поэтому следуй подсказкам и не забудь свериться с правилами или спросить мастера.',
+        success: '',
+        alert: '',
+        target: '.mid-info'
+    },
+    {
+        title: 'Шаг 1 из 7: Придумайте персонажа',
+        text: 'Заполни имя игрока, имя персонажа, расу и класс. Чем раньше будут понятны роль и происхождение героя, тем проще распределять его навыки.',
+        success: 'У каждого поля есть подсказка. Включи их в функциональном меню слева.',
+        alert: 'Раса влияет на стартовые характеристики, поэтому проверь её перед распределением опыта.',
+        target: '.mid-info'
+    },
+    {
+        title: 'Шаг 2 из 7: Что умеет персонаж?',
+        text: 'Распредели опыт навыков под роль персонажа. Навыки влияют на боевые и бытовые проверки и позволяют герою сильнее проявить специализацию.',
+        success: 'У всех навыков на старте доступно 11 очков опыта. Раса может дать дополнительные очки.',
+        alert: 'Если потрачено больше опыта, чем доступно по правилам, проверь значения вместе с мастером.',
+        target: '.skills',
+        panel: 0
+    },
+    {
+        title: 'Шаг 3 из 7: Каков персонаж с рождения?',
+        text: 'Распредели характеристики: Силу, Ловкость, Интеллект, Выносливость, Харизму и Мудрость. Удача определяется отдельным броском d6.',
+        success: 'Стартовые значения характеристик выставляются автоматически в зависимости от расы.',
+        alert: 'Следи за общим затраченным опытом в меню слева и не забудь проверить особенности.',
+        target: '.specifications-features'
+    },
+    {
+        title: 'Шаг 4 из 7: Закончите личность',
+        text: 'Опиши внешность, характер, цели, привязанности, страхи и предысторию. Эти детали помогут мастеру встроить персонажа в сюжет.',
+        success: 'Можно заполнить только важные для тебя детали и дополнить остальное позже.',
+        alert: '',
+        target: '.mid-second',
+        panel: 1
+    },
+    {
+        title: 'Шаг 5 из 7: Заклинания персонажа',
+        text: 'Если персонаж умеет колдовать, заполни его заклинания. Следи за школой, стоимостью маны и числом доступных заклинаний.',
+        success: 'Заклинания можно подготовить в <a href="./magic/" target="_blank" rel="noopener noreferrer">генераторе заклинаний</a> и вставить в лист.',
+        alert: 'Магическим персонажам лучше согласовать стартовые заклинания с мастером.',
+        target: '.mid-third',
+        panel: 2
+    },
+    {
+        title: 'Шаг 6 из 7: Имущество персонажа',
+        text: 'Собери стартовый инвентарь: оружие, броню, расходники и нужные в приключении вещи. Учти класс, расу и согласованную с мастером предысторию.',
+        success: 'Начальные деньги можно определить броском D100 + D10.',
+        alert: 'Не перегружай рюкзак. Полезнее взять то, что герой действительно использует.',
+        target: '.mid-fourth',
+        panel: 3
+    },
+    {
+        title: 'Шаг 7 из 7: Финальная проверка',
+        text: 'Проверь имя, расу, класс, характеристики, навыки и экипировку. Если всё на месте, сохрани персонажа и отправь файл мастеру.',
+        success: 'После сохранения можно спокойно продолжить работу с персонажем.',
+        alert: '',
+        target: '.mid-info',
+        panel: 0
     }
-    checkFirstOpen()
-})
+];
 
-document.querySelector('.master-button').addEventListener('click',checkStep)
+const masterStorageKey = 'zchprf-master-step';
+let currentMasterStep = Math.min(7, Math.max(0, Number(localStorage.getItem(masterStorageKey)) || 0));
 
-function checkFirstOpen(){
-    if(document.querySelector('.mid-info__item-input').value == ''){
-        document.querySelector('.master-text').innerHTML = 'Я помогу тебе создать нового персонажа за 7 шагов. К сожалению, я не обладаю искуственным интеллектом, поэтому тебе желательно следовать за порядком который я говорю. И не бояться обращаться к старшим товарищам за помощью.'
-    }else{
-        checkStep()
-    }
+function setMasterMessage(selector, value) {
+    document.querySelector(selector).innerHTML = value;
 }
 
-function checkStep(){
-    if(document.querySelector('.master-title').innerHTML == 'Привет я кубЫч'){
-        oneStep()
-        return
-    }
-    if(document.querySelector('.master-title').innerHTML == 'Шаг 1 из 7: Придумайте персонажа.'){
-        twoStep()
-        return
-    }
-    if(document.querySelector('.master-title').innerHTML == 'Шаг 2 из 7: Что умеет ваш персонаж?'){
-        treeStep()
-        return
-    }
-    if(document.querySelector('.master-title').innerHTML == 'Шаг 3 из 7: Каков ваш персонаж с рождения?'){
-        phourStep()
-        return
-    }
-    if(document.querySelector('.master-title').innerHTML == 'Шаг 4 из 7: Закончите персонажа'){
-        fiveStep()
-        return
-    }
-    if(document.querySelector('.master-title').innerHTML == 'Шаг 5 из 7: Заклинания персонажа'){
-        sixStep()
-        return
-    }
-    if(document.querySelector('.master-title').innerHTML == 'Шаг 6 из 7: Имущество персонажа'){
-        sevenStep()
-        return
-    }
-    if(document.querySelector('.master-title').innerHTML == 'Шаг 7 из 7: Финальная штрихофка'){
-        saveFile()
-        document.querySelector('.master').classList.remove('active')
-        document.querySelector('.master-title').innerHTML = 'Привет я кубЫч'
-        document.querySelector('.master-text').innerHTML = ''
-        document.querySelector('.master-succes').innerHTML = ''
-        document.querySelector('.master-alert').innerHTML = ''
-        return
-    }
+function scrollMasterTarget(target) {
+    const element = document.querySelector(target);
+    if (!element) return;
+    window.scrollTo({
+        top: element.getBoundingClientRect().top + window.pageYOffset - 50,
+        behavior: 'smooth'
+    });
 }
 
-function oneStep(){
-    document.querySelector('.master-title').innerHTML = 'Шаг 1 из 7: Придумайте персонажа.'
-    document.querySelector('.master-text').innerHTML = 'Вначале не торопитесь придумайте персонажа. Хотя бы его очертания. Для этого заполните имя игрока, персонажа, расу и класс. Будьте внимательны расу и класс будет очень тяжело поменять в дальнейшем.'
-    document.querySelector('.master-succes').innerHTML = 'А вы знали что тут есть подскзаки для каждого поля? Они находятся в левой функциональной части.'
-    document.querySelector('.master').style.top = '10%'
-    document.querySelector('.master').style.right = '50%'
+function positionMaster(step) {
+    const master = document.querySelector('.master');
+    master.style.top = '10px';
+    master.style.right = '10px';
 }
 
-function twoStep(){
-    document.querySelector('.master-title').innerHTML = 'Шаг 2 из 7: Что умеет ваш персонаж?'
-    document.querySelector('.master-text').innerHTML = 'Теперь когда вы придумали персонажа, самое время распределить его начальные навыки. Они будут влиять на спезиализацию которую вы прописали в поле класс. Вы же его прописали?'
-    document.querySelector('.master-succes').innerHTML = 'Возникли вопросы и нет рядом гейммастера? Обращайтесь в <a href="https://docs.google.com/document/d/1JA_9GWh6ilwM6tdC9Gf_873bIx83505W2D6G11B49qw/edit?tab=t.xvbix4cvloac" target="_blank">документацию</a>' 
-    document.querySelector('.master-alert').innerHTML = 'Не забываейте что у вас есть 11 очков опыта для распределния начальных навыков. Можно конечно и больше если гейммастер вашей партии разрешил или мы ему не скажем;)'
-    window.scrollTo({ top: document.querySelector('.skills').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
-    document.querySelector('.master').style.top = '15%'
-    document.querySelector('.master').style.right = '80%'
+function validateMasterStep(step) {
+    if (step === 1) {
+        const required = [
+            ['#name', 'имя игрока'],
+            ['#character', 'имя персонажа'],
+            ['#species', 'раса'],
+            ['#class', 'класс']
+        ];
+        const missing = required.filter(([selector]) => !document.querySelector(selector).value.trim());
+        if (missing.length) {
+            setMasterMessage('.master-alert', `Заполни: ${missing.map(([, label]) => label).join(', ')}.`);
+            return false;
+        }
+    }
+
+    if (step === 3) {
+        const invalid = [...document.querySelectorAll('.specifications-item__numbers-input')]
+            .filter(input => input.value === '' || Number(input.value) < 0 || Number(input.value) > 10);
+        if (invalid.length) {
+            setMasterMessage('.master-alert', 'У каждой характеристики должно быть значение от 0 до 10.');
+            return false;
+        }
+    }
+
+    if (step === 4) {
+        const personalityFields = ['#traits', '#task', '#attachments', '#fear', '#characterSkills', '#background'];
+        const filled = personalityFields.filter(selector => document.querySelector(selector)?.value.trim()).length;
+        if (filled < 3) {
+            setMasterMessage('.master-alert', 'Для следующего шага заполни хотя бы три раздела личности или предыстории.');
+            return false;
+        }
+    }
+
+    return true;
 }
 
-function treeStep(){
-    document.querySelector('.master-title').innerHTML = 'Шаг 3 из 7: Каков ваш персонаж с рождения?'
-    document.querySelector('.master-alert').innerHTML = 'Но эти характеристики не влиюят на ваше распределение дополнительный характеристик. Их кстатит 7 по умолчанию в зависимости от расы и класса.'
-    document.querySelector('.master-text').innerHTML = 'Распредилите характеристики вашего персонажа. Они будут влиять на все аспекты игры. Сила влияет на физическую мощь, Ловкость на скорость и реакцию, Выносливость на здоровье и стойкость, Интеллект на умственные способности, Мудрость на восприятие и интуицию, Харизма на обаяние и лидерские качества. Также не забудьте о поле особенности.'
-    document.querySelector('.master-succes').innerHTML = 'Характеристики проставляются автоматически в зависимости от расы.'
-    window.scrollTo({ top: document.querySelector('.specifications-features').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
+function renderMasterStep(step) {
+    currentMasterStep = step;
+    localStorage.setItem(masterStorageKey, String(step));
+    const data = masterSteps[step];
+    document.querySelector('.master-title').textContent = data.title;
+    setMasterMessage('.master-text', data.text);
+    setMasterMessage('.master-succes', data.success);
+    setMasterMessage('.master-alert', data.alert);
+    document.querySelector('.master-button').textContent = step === 7 ? 'Закончить и сохранить' : 'Дальше';
+    document.querySelector('.master-back').hidden = step === 0;
+    if (data.panel !== undefined) {
+        document.querySelectorAll('.right-container__button')[data.panel]?.click();
+    }
+    if (step > 0) scrollMasterTarget(data.target);
+    positionMaster(step);
 }
 
-function phourStep(){
-    document.querySelectorAll('.right-container__button')[1].click()
-    document.querySelector('.master-title').innerHTML = 'Шаг 4 из 7: Закончите персонажа'
-    document.querySelector('.master-alert').innerHTML = ''
-    document.querySelector('.master-succes').innerHTML = ''
-    document.querySelector('.master-text').innerHTML = 'Не пугайтесь так и нужно. Теперь вам нужно закончить персонажа. Описать его внешность, характер, биографию и прочее. После этого вы сможете уже играть за него. Но у нас впереди ещё 3 шага.'
-    window.scrollTo({ top: document.querySelector('.mid-second').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
+function nextMasterStep() {
+    if (currentMasterStep > 0 && !validateMasterStep(currentMasterStep)) return;
+    if (currentMasterStep < 7) {
+        renderMasterStep(currentMasterStep + 1);
+        return;
+    }
+
+    saveFile();
+    localStorage.removeItem(masterStorageKey);
+    currentMasterStep = 0;
+    document.querySelector('.master').classList.remove('active');
+    document.querySelector('.system-master').textContent = 'Позвать виртуального мастера';
+    renderMasterStep(0);
 }
 
-function fiveStep(){
-    document.querySelectorAll('.right-container__button')[2].click()
-    document.querySelector('.master-title').innerHTML = 'Шаг 5 из 7: Заклинания персонажа'
-    document.querySelector('.master-alert').innerHTML = 'Тщательно прописывайте заклинания вашего персонажа. Если что то будет не так во время игры, гейммастер вашей партии может попросить вас это исправить.'
-    document.querySelector('.master-succes').innerHTML = 'Заклинания можете брать из любых источников. Но правильно определите школу заклинания.'
-    document.querySelector('.master-text').innerHTML = 'Теперь если вы хотите поколдовать, вам нужно заполнить заклинания вашего персонажа. Учтите количество начальных заклинаний ограниченно.И если усомневаетесь, в их качестве лучше пообщаться с гейммастером вашей партии.'
-    window.scrollTo({ top: document.querySelector('.mid-third').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
+function previousMasterStep() {
+    if (currentMasterStep > 0) renderMasterStep(currentMasterStep - 1);
 }
 
-function sixStep(){
-    document.querySelectorAll('.right-container__button')[3].click()
-    document.querySelector('.master-title').innerHTML = 'Шаг 6 из 7: Имущество персонажа'
-    document.querySelector('.master-text').innerHTML = 'Теперь вам нужно составить инвентарь вашего персонажа. В зависимости от класса и расы у вас будет разное начальное имущество. Но вы можете его менять на своё усмотрение. Конечно всегда будет мало, но это вы восполните во время игры.'
-    document.querySelector('.master-succes').innerHTML = 'Ура! Бросок кубов за вашего персонажа. Можно прокинуть начальные финансы.'
-    document.querySelector('.master-alert').innerHTML = 'Внимательно думайте что брать с собой в приключение. Ваш персонаж конечно будущий герой, спаситель мира и всё такое, но у него нет рюкзака бесконечной вместимости.'
-    window.scrollTo({ top: document.querySelector('.mid-fourth').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
+function toggleMaster() {
+    const master = document.querySelector('.master');
+    const isOpen = master.classList.toggle('active');
+    document.querySelector('.system-master').textContent =
+        isOpen ? 'Убрать виртуального мастера' : 'Позвать виртуального мастера';
+    if (isOpen) renderMasterStep(currentMasterStep);
 }
 
-function sevenStep(){
-    document.querySelectorAll('.right-container__button')[0].click()
-    document.querySelector('.master-title').innerHTML = 'Шаг 7 из 7: Финальная штрихофка'
-    document.querySelector('.master-text').innerHTML = 'Ну вот мы и закончили этот путь. У некоторых он занимает 10 минут, у кого то пару дней. А кто то идёт к совершенству годами. Но сейчас самое время проверить всё ли вы заполнили правильно и полно. После этого вы сможете сохранить вашего персонажа в файл и начать играть.'
-    document.querySelector('.master-succes').innerHTML = 'Сохраннённый файл можете отправить гейммастеру вашей партии для проверки.'
-    document.querySelector('.master-alert').innerHTML = ''
-    document.querySelector('.master-button').innerHTML = 'Закончить и сохранить'
-    window.scrollTo({ top: document.querySelector('.mid-fourth').getBoundingClientRect().top + window.pageYOffset - 50, behavior: 'smooth' })
-}
+document.querySelector('.system-master').addEventListener('click', toggleMaster);
+document.querySelector('.master-button').addEventListener('click', nextMasterStep);
+document.querySelector('.master-back').addEventListener('click', previousMasterStep);
+renderMasterStep(currentMasterStep);

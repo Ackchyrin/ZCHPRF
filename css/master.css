@@ -10,7 +10,8 @@
     transition: .4s;
     display: none;
     padding: 30px;
-    max-width: 350px;
+    max-width: 380px;
+    z-index: 500;
 }
 
 .master.active{
@@ -58,4 +59,35 @@
     height: 40px;
     transition: .4s;
     margin-top: 10px;
+}
+
+.master-controls{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.master-controls .master-button{
+    margin-top: 0;
+}
+
+.master-back{
+    flex: 0 0 100px;
+    border: 1px solid;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.master-back[hidden]{
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .master{
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
 }

@@ -1,0 +1,283 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 10px;
+    background: url("../../image/backroundWinter.jpg") center / cover fixed no-repeat;
+    color: #171717;
+    font-family: "Comic Sans MS", sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+.wildlife {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr) 210px;
+    gap: 20px;
+    max-width: 1920px;
+    margin: auto;
+    align-items: start;
+}
+
+.wildlife-panel,
+.wildlife-heading,
+.creature-card,
+.wildlife-side section {
+    border: 1px solid #171717;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .96);
+}
+
+.wildlife-panel {
+    position: sticky;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+}
+
+.wildlife-panel h2,
+.wildlife-side h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.wildlife-panel label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.wildlife-panel input,
+.wildlife-panel select {
+    width: 100%;
+    border: 1px solid #171717;
+    border-radius: 6px;
+    padding: 7px;
+    background: white;
+}
+
+.wildlife-action {
+    border: 1px solid #171717;
+    border-radius: 10px;
+    background: #2f2f2f;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.wildlife-action--secondary {
+    background: white;
+    color: #171717;
+}
+
+.wildlife-status {
+    min-height: 2.5em;
+    margin: 0;
+    font-size: 14px;
+}
+
+.wildlife-results {
+    min-width: 0;
+}
+
+.wildlife-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px;
+}
+
+.wildlife-heading h1,
+.wildlife-heading p {
+    margin: 0;
+}
+
+.wildlife-heading p {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.creature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.creature-card {
+    padding: 16px;
+}
+
+.creature-card__title {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.creature-card h2,
+.creature-card p {
+    margin: 0;
+}
+
+.creature-card__badges,
+.creature-stats,
+.creature-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.creature-card__badges {
+    margin: 10px 0;
+}
+
+.badge {
+    border: 1px solid #aaa;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+.creature-stats {
+    margin-top: 12px;
+}
+
+.stat {
+    min-width: 70px;
+    border: 1px solid #d0d0d0;
+    border-radius: 7px;
+    padding: 6px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+}
+
+.creature-section {
+    margin-top: 14px;
+}
+
+.creature-section h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.creature-section ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.creature-section li + li {
+    margin-top: 5px;
+}
+
+.creature-actions button,
+.wildlife-filter {
+    border: 1px solid #171717;
+    border-radius: 8px;
+    padding: 6px 9px;
+    background: white;
+    cursor: pointer;
+}
+
+.wildlife-filter.active {
+    background: #2f2f2f;
+    color: white;
+}
+
+.wildlife-side {
+    position: sticky;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wildlife-side section {
+    padding: 14px;
+}
+
+.filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.wildlife-legend p {
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+@media (max-width: 1150px) {
+    .wildlife {
+        grid-template-columns: 300px minmax(0, 1fr);
+    }
+
+    .wildlife-side {
+        grid-column: 1 / -1;
+        position: static;
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 760px) {
+    .wildlife {
+        grid-template-columns: 1fr;
+    }
+
+    .wildlife-panel {
+        position: static;
+    }
+
+    .creature-list {
+        grid-template-columns: 1fr;
+    }
+
+    .wildlife-side {
+        flex-direction: column;
+    }
+
+    .creature-card,
+    .wildlife-panel,
+    .wildlife-heading {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 6px;
+    }
+
+    .wildlife {
+        gap: 10px;
+    }
+
+    .wildlife-heading {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .wildlife-panel input,
+    .wildlife-panel select,
+    .wildlife-action {
+        min-height: 42px;
+    }
+
+    .creature-card__title {
+        flex-direction: column;
+    }
+}

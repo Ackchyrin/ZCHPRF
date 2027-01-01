@@ -62,4 +62,9 @@
         align-items: flex-start;
         text-align: left;
     }
+
+    .magic-footer__group a {
+        overflow-wrap: anywhere;
+        font-size: 15px;
+    }
 }
