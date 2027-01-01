@@ -11,10 +11,52 @@
     flex-wrap: wrap;
     gap: 15px;
     max-width: 550px;
+    width: 550px;
+    max-height: 900px;
+    transition: width .3s ease, max-width .3s ease, max-height .3s ease, padding .3s ease;
 }
 
 .character:active {
     cursor: grabbing;
+}
+
+.character-minimize,
+.character-close{
+    position: absolute;
+    top: 8px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font: 20px/1 sans-serif;
+    z-index: 2;
+}
+
+.character-minimize{
+    right: 42px;
+}
+
+.character-close{
+    right: 8px;
+}
+
+.character.minimized{
+    min-width: 250px;
+    width: 320px;
+    max-width: 320px;
+    max-height: 90px;
+    padding-right: 48px;
+    overflow: hidden;
+}
+
+.character.minimized > :not(.character-fio):not(.character-minimize):not(.character-close){
+    display: none;
+}
+
+.character[hidden]{
+    display: none;
 }
 
 .character-fio,
@@ -53,12 +95,21 @@
     display: flex;
 }
 
+.randomizer-damage[role="button"]{
+    cursor: pointer;
+}
+
 .character-skills,
 .character-specifications{
     display: flex;
     width: 100%;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.character-skills.collapsed > .character-skills__item,
+.character-specifications.collapsed > .character-specifications__item{
+    display: none;
 }
 
 .character-skills__title,

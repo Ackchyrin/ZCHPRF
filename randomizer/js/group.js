@@ -26,5 +26,22 @@ function openHiddenList(element,number){
 }
 
 function setStatus(element){
-    element.classList.toggle('active')
+    const container = element.closest('.item-list__char-status');
+    const row = element.closest('.group-item__list-char');
+    const active = element.classList.contains('active');
+
+    container.querySelectorAll('svg').forEach(icon => {
+        icon.classList.remove('active');
+        icon.setAttribute('aria-pressed', 'false');
+    });
+
+    if (!active) {
+        element.classList.add('active');
+        element.setAttribute('aria-pressed', 'true');
+        row.dataset.status = element.dataset.status;
+        row.title = element.getAttribute('aria-label');
+    } else {
+        delete row.dataset.status;
+        row.removeAttribute('title');
+    }
 }

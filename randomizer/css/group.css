@@ -9,11 +9,64 @@
     width: 100%;
     border-radius: 10px;
     margin-bottom: 10px;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 200;
 }
 
 .group-top{
     display: flex;
     justify-content: space-between;
+}
+
+.group-save{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.group-save .save-title-field{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.group-save .save-title-field input{
+    border: 1px solid;
+    border-radius: 5px;
+    padding: 5px;
+    font: 18px 'Segoe Script';
+}
+
+.group-save .randomizer-save-actions{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.group-save .randomizer-button{
+    margin-top: 0;
+}
+
+.group-generator{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.group-generator select{
+    width: 100%;
+    padding: 6px;
+    border: 1px solid;
+    border-radius: 5px;
+    background: white;
+    font: 17px 'Segoe Script';
+}
+
+.group-template-details{
+    font-size: 14px;
+    line-height: 1.35;
 }
 
 .group-top__button{
@@ -30,8 +83,8 @@
 }
 
 .group-overflow{
-    overflow-y: auto;
-    max-height: 90vh;
+    overflow: visible;
+    max-height: none;
     padding: 10px 0;
     display: flex;
     flex-direction: column;
@@ -102,6 +155,11 @@
     color: red;
 }
 
+.group-item__list-char.card-hidden{
+    opacity: .55;
+    border-bottom: 1px dashed currentColor;
+}
+
 .group-item__list-char input{
     outline: none;
     border: none;
@@ -119,8 +177,19 @@
 
 .item-list__char-status svg{
     transition: .4s;
+    opacity: .35;
+    cursor: pointer;
 }
 
 .item-list__char-status svg.active{
-    opacity: .3;
+    opacity: 1;
+    color: #1f8f5f;
+}
+
+.item-list__char-status svg[data-status="sleeping"].active{
+    color: #5865b8;
+}
+
+.item-list__char-status svg[data-status="away"].active{
+    color: #b64b4b;
 }
