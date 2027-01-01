@@ -1,16 +1,27 @@
 .randomizer{
     position: absolute;
     top: 10px;
-    right: 0;
+    left: 380px;
+    width: min(386px, calc(100vw - 400px));
     background-color: white;
     padding: 20px;
     border: 1px solid;
     border-radius: 10px;
-    max-width: 740px;
+    max-width: 386px;
     display: flex;
     flex-direction: column;
     gap: 20px;
     z-index: 200;
+}
+
+@media (max-width: 800px) {
+    .randomizer{
+        top: 10px;
+        left: 10px;
+        width: calc(100vw - 20px);
+        max-width: none;
+        margin-top: 0;
+    }
 }
 
 .randomizer label{
