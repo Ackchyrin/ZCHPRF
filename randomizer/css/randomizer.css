@@ -1,5 +1,5 @@
 .randomizer{
-    position: absolute;
+    position: fixed;
     top: 10px;
     left: 380px;
     width: min(386px, calc(100vw - 400px));
