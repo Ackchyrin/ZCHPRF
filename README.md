@@ -89,8 +89,6 @@
 - поиск и фильтр по категории;
 - удаление карточки и отдельный переброс ОЗ.
 
-Лишние и дублирующие поля таблицы перечислены в [WILDLIFE-TABLE-CLEANUP.md](./WILDLIFE-TABLE-CLEANUP.md).
-
 ## Генератор заклинаний 1.0
 
 Генератор заклинаний работает с [таблицей системы ПОБ](https://docs.google.com/spreadsheets/d/16JpvzSBNoKw6zHBpNtcGkFeyVQGXdKcWJNUVyY9GZLM/edit?gid=666802001#gid=666802001).
